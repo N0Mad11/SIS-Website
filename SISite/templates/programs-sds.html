@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block styles %}
+<link rel="stylesheet" href="{% static 'css/programs.css' %}">
+{% endblock %}
+
+{% with active_section='programs' active_page='programssds' %}
+
+{% block content %}
+<section class="programs-page">
+    <h1>Sustainable Development Studies Program</h1>
+    <div class="programs-layout sidebar-layout">
+
+        {% include 'partials/sds_sidebar.html' %}
+
+        <article class="programs-content content-area">
+
+            <div class="dean-message">
+                <img src="{{ chair.image_url }}" alt="{{ chair.name }}">
+                <div>
+                    <h3>{{ chair.name }}, {{chair.title}}</h3>
+                    <p>Department Chairperson</p>
+                    <a href="mailto:ernesto.empig@g.msuiit.edu.ph">ernesto.empig@g.msuiit.edu.ph</a>
+                </div>
+            </div>
+
+            <div class="overview">
+                <h2>Overview</h2>
+                <p>Sustainable Development Studies (SDS) at MSU-IIT began in April 2003 when DENR-MGB Region 10 proposed a partnership with MSU-IIT to create a graduate curriculum addressing Mindanao's multi-faceted environmental challenges. A workshop followed in May 2003, curriculum crafting in January 2004, and formal approval via BOR Resolution No. 07, S. 2004 in July 2004. The program launched in Summer 2004 off-campus at DENR-MGB 10 with 12 students, taught by faculty from MSU-IIT, DENR, DA, DTI, NEDA, and industries.</p>
+                <p>The Doctor in Sustainable Development gained approval through BOR Resolution No. 47, S. 2005, establishing multidisciplinary, ladderized programs focused on sustainable solutions, resource management, community development, and economic planning. Strategic reviews in 2005, 2008, and 2009 refined objectives, curricula, and plans for expansion, research, extension, and linkages.</p>
+            </div>
+
+            <div class="programs-list">
+                <h2>Programs</h2>
+                <ul>
+                    <li><a href = "{% url 'msds' %}">Master in Sustainable Development Studies</a></li>
+                    <li><a href = "{% url 'mssds' %}">Master of Science in Sustainable Development Studies</a></li>
+                    <li><a href = "{% url 'dsdswo' %}">Doctor in Sustainable Development Studies</a></li>
+                    <li><a href = "{% url 'phdsdswo' %}">Doctor of Science in Sustainable Development Studies</a></li>
+                </ul>
+            </div>
+
+             <div class="FAQs">
+                <h2>Frequently Asked Questions</h2>
+                <ul>
+                    <h4>Who can Apply?</h4>
+                    <li>Professionals from government, NGOs, academe, and industry are welcome to apply, especially those who want to integrate sustainability into their field.</li>
+
+                    <h4>Can I study while working full-time?</h4>
+                    <li>Yes. The program is designed for professionals with a hybrid setup and flexible scheduling.</li>
+
+                    <h4>How much is the tuition fee?</h4>
+                    <li>The tuition fee is ₱1,500.00 per unit.</li>
+
+                    <h4>How long does it take to complete the program?</h4>
+                    <li>Master’s Degree: 2 to 3 years</li>
+                    <li>Doctorate Degree: 3 to 5 years</li>
+
+                    <h4>What is the difference between the Academic Track and the Professional Track?</h4>
+                    <li>Academic Track: Research-oriented, focusing on knowledge production and scholarly work. Prepares students for careers in research and academe.</li>
+                    <li>Professional Track: Practice-oriented, emphasizing the application of knowledge in real-world settings. Geared toward policy work, development practice, and organizational leadership.</li>
+                    
+                    <h4>How can I submit my documents if I am outside Iligan City?</h4>
+                    <li>You may send your documents via courier (e.g., LBC) addressed to:<li>
+                    <p>Dr. Ernesto E. Empig </p>
+                    <p>SIS Office CASS Old Building, Ground Floor </p>
+                    <p>Mindanao State University-Iligan Institute of Technology </p>
+                    <p>Andres Bonifacio Avenue, Tibanga Iligan City, 9200</p>
+                </ul>
+            </div>
+
+        </article>
+    </div>
+</section>
+{% endblock %}
+
+{% endwith %}
+
+{% block scripts %}
+<script src="{% static 'js/programs.js' %}"></script>
+{% endblock %}

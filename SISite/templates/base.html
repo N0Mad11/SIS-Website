@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}SIS MSU-IIT{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    {% block styles %}{% endblock %}
+</head>
+
+<body>
+
+    <header>
+        <div class="admission">
+            <h4><a href="{% url 'admission' %}">Admission/Application</a></h4>
+        </div>
+        <div class="top-banner">
+            <a href="{% url 'home' %}">MSU - Iligan Institute of Technology<br>
+                <span>School of Interdisciplinary Studies</span>
+            </a>
+        </div>
+
+    </header>
+
+    {% include 'partials/nav.html' %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>© MSU-Iligan Institute of Technology</p>
+    </footer>
+
+    <script src="{% static 'js/nav.js' %}"></script>
+    {% block scripts %}{% endblock %}
+
+</body>
+</html>

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block styles %}
+<link rel="stylesheet" href="{% static 'css/admission.css' %}">
+{% endblock %}
+
+{% with active_section='admission' %}
+
+{% block content %}
+<section class="admission-page">
+    <h1>Admission</h1>
+    <div class="admission-layout">
+
+        <article class="admission-content content-area">
+            <!-- Content goes here -->
+        </article>
+
+    </div>
+</section>
+{% endblock %}
+
+{% endwith %}
+
+{% block scripts %}
+<script src="{% static 'js/admission.js' %}"></script>
+{% endblock %}
