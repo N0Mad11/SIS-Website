@@ -1,6 +1,8 @@
 # SIS Website
 
-A responsive Django website for the School of Interdisciplinary Studies at MSU-IIT, built as an OJT project. This is the original local version, running on MySQL.
+A responsive Django website for the School of Interdisciplinary Studies at MSU-IIT, built during On-the-Job Training. This is the original local version(6-6-26), running on MySQL.
+
+Deployed version through Vercel: https://sis-website-nine.vercel.app
 
 ## Features
 
