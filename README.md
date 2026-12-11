@@ -77,7 +77,7 @@ Open `.env` and fill in your own values:
 | `SECRET_KEY` | Any long random string |
 | `DEBUG` | `True` for local development |
 | `ALLOWED_HOSTS` | `localhost,127.0.0.1` |
-| `DB_NAME` | `sisdb` |
+| `DB_NAME` | Any database name you choose (must match the one you create in MySQL) |
 | `DB_USER` | Your MySQL username |
 | `DB_PASSWORD` | Your MySQL password |
 | `DB_HOST` | `127.0.0.1` |
@@ -104,14 +104,14 @@ Download MySQL Community Server 8.x from https://dev.mysql.com/downloads/mysql/ 
 Open MySQL (command line or MySQL Workbench) and run:
 
 ```sql
-CREATE DATABASE sisdb CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE your_database_name CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
-The name must match `DB_NAME` in your `.env`.
+Use any name you like, but it must match `DB_NAME` in your `.env`.
 
 **3. Check your credentials**
 
-Make sure `DB_USER` and `DB_PASSWORD` in `.env` match a MySQL account that can access `sisdb`.
+Make sure `DB_USER` and `DB_PASSWORD` in `.env` match a MySQL account that can access your database.
 
 **4. Create the tables**
 
@@ -126,7 +126,7 @@ python manage.py migrate
 The database is empty after migrating, so pages like programs, subjects, and Faculty & Staff will show no content. Either add records through the admin panel (`python manage.py createsuperuser`, then visit http://127.0.0.1:8000/admin/), or import a dump from the project owner:
 
 ```bash
-mysql -u YOUR_USER -p sisdb < dump.sql
+mysql -u YOUR_USER -p your_database_name < dump.sql
 ```
 
 Uploaded media files (the `/media/` folder) are not stored in Git. Ask the project owner for a copy and place it next to `manage.py`.
